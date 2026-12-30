@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /friends/
+Disallow: /ABtest/
+Sitemap: https://www.lambertgroup.net/sitemap.xml
