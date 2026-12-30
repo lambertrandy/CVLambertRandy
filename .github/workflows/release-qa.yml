@@ -1,0 +1,18 @@
+name: Lambert Group Release QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static-release-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify public pages, routes, SEO and inquiry logic
+        run: node scripts/verify-site.cjs
