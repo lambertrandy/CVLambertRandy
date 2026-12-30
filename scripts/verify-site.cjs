@@ -42,7 +42,7 @@ assert.deepEqual(new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>
 assert.match(fs.readFileSync(path.join(root,'robots.txt'),'utf8'),/Sitemap: https:\/\/www\.lambertgroup\.net\/sitemap\.xml/);
 assert.match(fs.readFileSync(path.join(root,'about.html'),'utf8'),/href="cv\/index.html"/);
 const cv=fs.readFileSync(path.join(root,'cv/index.html'),'utf8');
-assert.match(cv,/Senior IT Project Manager/);assert.doesNotMatch(cv,/Apr 2025 - Present|CDA-AMC|Canada.s Drug Agency/i);
+assert.match(cv,/Senior IT Project Manager/);assert.match(cv,/2025 \(completed contract\)/);assert.doesNotMatch(cv,/Apr 2025\s*(?:[-\u2013\u2014]|&(?:ndash|mdash);|&#(?:8211|8212);)\s*Present|CDA-AMC|Canada.s Drug Agency/i);
 const contact=fs.readFileSync(path.join(root,'contact.html'),'utf8');assert.match(contact,/mailto:randy@lambertgroup.net/);
 const buttons={}, opts=[{value:'',textContent:'Select'},{value:'ai',textContent:'AI Implementation & Enablement'}];
 const fields={service:{value:'',options:opts,get selectedOptions(){return [opts.find(o=>o.value===this.value)];}},timing:{value:'Within 30 days'},challenge:{value:'',focus(){this.focused=true;}},result:{hidden:true,textContent:''},copy:{hidden:true},email:{hidden:true,href:''},status:{textContent:''},brief:{}};
