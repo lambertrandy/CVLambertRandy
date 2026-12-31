@@ -1344,13 +1344,13 @@ footer {
 
 /* Authentic founder portrait and trust links, About page only. */
 
-.founder-profile {
+.delivery-profile {
   grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
   gap: 64px;
   align-items: center;
 }
 
-.founder-portrait {
+.delivery-portrait {
   margin: 0;
   justify-self: end;
   width: min(100%,400px);
@@ -1360,7 +1360,7 @@ footer {
   box-shadow: 0 16px 40px #18283e15;
 }
 
-.founder-portrait img {
+.delivery-portrait img {
   display: block;
   width: 100%;
   height: auto;
@@ -1368,47 +1368,47 @@ footer {
   object-fit: cover;
 }
 
-.founder-profile .credentials {
+.delivery-profile .credentials {
   margin: 25px 0 0;
 }
 
-.founder-links {
+.delivery-links {
   margin-top: 27px;
 }
 
-.founder-cv {
+.delivery-cv {
   background: var(--navy);
   border-color: var(--navy);
   color: white;
 }
 
-.founder-cv:hover {
+.delivery-cv:hover {
   background: #2b3c54;
 }
 
-.founder-linkedin {
+.delivery-linkedin {
   background: transparent;
   border-color: #a18b6a;
   color: var(--navy);
 }
 
-.founder-linkedin:hover {
+.delivery-linkedin:hover {
   background: #e9dfcb;
 }
 
 @media(max-width:760px) {
-  .founder-profile {
+  .delivery-profile {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .founder-portrait {
+  .delivery-portrait {
     grid-row: 1;
     justify-self: center;
     width: min(100%,310px);
   }
 
-  .founder-links {
+  .delivery-links {
     margin-top: 23px;
   }
 }
