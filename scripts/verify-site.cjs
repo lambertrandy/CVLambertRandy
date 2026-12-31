@@ -18,6 +18,7 @@ function reference(from, ref) {
 }
 for(const page of pages){
   const f=path.join(root,page), h=fs.readFileSync(f,'utf8');
+  const footer=h.match(/<footer>[\s\S]*?<\/footer>/)?.[0]||''; assert(footer.includes('<a href="'+(page==='cv/index.html'?'../':'')+'contact.html">Contact Us</a>'),'Missing Contact Us footer '+page);
   const t=h.match(/<title>(.*?)<\/title>/s)?.[1], d=h.match(/<meta name="description" content="([^"]+)"/)?.[1], c=h.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(t&&!titles.has(t),'Missing/duplicate title '+page); titles.add(t);
   assert(d&&!descriptions.has(d),'Missing/duplicate description '+page); descriptions.add(d);
@@ -43,7 +44,7 @@ assert.match(fs.readFileSync(path.join(root,'robots.txt'),'utf8'),/Sitemap: http
 assert.match(fs.readFileSync(path.join(root,'about.html'),'utf8'),/href="cv\/index.html"/);
 const cv=fs.readFileSync(path.join(root,'cv/index.html'),'utf8');
 assert.match(cv,/Senior IT Project Manager/);assert.match(cv,/2025 \(completed contract\)/);assert.doesNotMatch(cv,/Apr 2025\s*(?:[-\u2013\u2014]|&(?:ndash|mdash);|&#(?:8211|8212);)\s*Present|CDA-AMC|Canada.s Drug Agency/i);
-const contact=fs.readFileSync(path.join(root,'contact.html'),'utf8');assert.match(contact,/mailto:randy@lambertgroup.net/);
+const contact=fs.readFileSync(path.join(root,'contact.html'),'utf8');assert.match(contact,/mailto:randy@lambertgroup.net/);assert.match(contact,/<a class="btn small" href="tel:\+16474991410">Call 647 499 1410<\/a>/);
 const buttons={}, opts=[{value:'',textContent:'Select'},{value:'ai',textContent:'AI Implementation & Enablement'}];
 const fields={service:{value:'',options:opts,get selectedOptions(){return [opts.find(o=>o.value===this.value)];}},timing:{value:'Within 30 days'},challenge:{value:'',focus(){this.focused=true;}},result:{hidden:true,textContent:''},copy:{hidden:true},email:{hidden:true,href:''},status:{textContent:''},brief:{}};
 for(const [id,el] of Object.entries(fields))el.addEventListener=(event,cb)=>buttons[id+':'+event]=cb;
