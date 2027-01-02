@@ -16,3 +16,16 @@ jobs:
           node-version: '20'
       - name: Verify public pages, routes, SEO and inquiry logic
         run: node scripts/verify-site.cjs
+      - name: Verify AI-readable companions match public HTML
+        run: python3 scripts/generate-ai-content.py --check
+      - name: Verify IndexNow ownership and public URL allowlist
+        run: python3 scripts/indexnow.py --check
+      - name: Build GitHub Pages without deploying
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+      - name: Verify raw Markdown and unchanged public HTML in Pages output
+        run: python3 scripts/generate-ai-content.py --check --site-dir _site
+      - name: Verify built IndexNow ownership key
+        run: cmp 3799d45b6338458eb24c0d0d6973d31a.txt _site/3799d45b6338458eb24c0d0d6973d31a.txt

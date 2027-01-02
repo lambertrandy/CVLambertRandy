@@ -1,0 +1,23 @@
+# Lambert Group
+
+> Independent IT project management and technology consulting in Ontario, Canada. Randy Lambert is a Senior IT Project Manager and Senior Delivery Lead at Lambert Group.
+
+This directory summarizes the public website. Follow the canonical source links in each Markdown page for the original public content. The CV describes professional experience; the current employer is intentionally confidential.
+
+## Consulting and identity
+
+- [Home](https://www.lambertgroup.net/index.md): Services, positioning and delivery approach
+- [Services](https://www.lambertgroup.net/services.md): Fractional IT project management, transformation and AI implementation
+- [About Randy Lambert](https://www.lambertgroup.net/about.md): Professional identity, credentials and working principles
+- [Experience](https://www.lambertgroup.net/experience.md): Public professional experience and delivery capabilities
+- [Professional CV](https://www.lambertgroup.net/cv/index.md): Public qualifications and selected experience
+
+## Insights
+
+- [Insights](https://www.lambertgroup.net/insights.md): Original project delivery perspectives
+- [Project health beyond the green dashboard](https://www.lambertgroup.net/insight-project-health.md): Practical project health questions
+- [From AI pilot to operational capability](https://www.lambertgroup.net/insight-ai-pilot.md): AI implementation and delivery discipline
+
+## Contact
+
+- [Contact](https://www.lambertgroup.net/contact.md): Business inquiry channels and engagement information
